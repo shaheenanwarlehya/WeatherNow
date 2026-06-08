@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div id="app">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="app-title">WeatherNow</h1>
+            </div>
+            <div class="header-right">
+                <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                </button>
+                <button id="unitToggle" class="unit-btn" aria-label="Toggle temperature unit">°C</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="search-section">
+                <div class="search-wrapper glass">
+                    <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Search for a city..."
+                        autocomplete="off"
+                        aria-label="Search city"
+                    >
+                    <button id="searchBtn" class="btn btn-primary" aria-label="Search">
+                        Search
+                    </button>
+                    <button id="geoBtn" class="btn btn-geo" aria-label="Use my location" title="Use my location">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </button>
+                </div>
+                <div id="suggestions" class="suggestions glass"></div>
+            </section>
+
+            <section id="weatherDisplay" class="weather-display hidden">
+                <div class="weather-card glass">
+                    <div class="weather-main">
+                        <div class="weather-icon-container">
+                            <img id="weatherIcon" src="" alt="Weather icon">
+                        </div>
+                        <div class="weather-info">
+                            <h2 id="cityName" class="city-name">--</h2>
+                            <p id="dateTime" class="date-time">--</p>
+                            <div class="temp-row">
+                                <span id="temperature" class="temperature">--</span>
+                                <span id="weatherDesc" class="weather-desc">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Feels Like</span>
+                            <span id="feelsLike" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Wind Speed</span>
+                            <span id="windSpeed" class="detail-value">--</span>
+                        </div>
+                    </div>
+                    <button id="favBtn" class="fav-btn" aria-label="Add to favorites">
+                        <i class="fa-regular fa-star"></i> Save to favorites
+                    </button>
+                </div>
+            </section>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Loading weather data...</p>
+            </div>
+
+            <div id="error" class="error-message glass hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p id="errorText">Something went wrong.</p>
+            </div>
+
+            <section id="emptyState" class="empty-state">
+                <div class="empty-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                <h2>Welcome to WeatherNow</h2>
+                <p>Search for a city to get started, or use your current location.</p>
+            </section>
+
+            <section id="recentSection" class="history-section hidden">
+                <h3 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Searches</h3>
+                <div id="recentList" class="history-list"></div>
+            </section>
+
+            <section id="favSection" class="history-section hidden">
+                <h3 class="section-title"><i class="fa-solid fa-star"></i> Favorites</h3>
+                <div id="favList" class="history-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>Powered by OpenWeatherMap</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
