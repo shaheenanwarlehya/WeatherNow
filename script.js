@@ -72,12 +72,23 @@ function toggleTheme() {
     applyTheme(state.theme === 'light' ? 'dark' : 'light');
 }
 
-function toggleUnit() {
+async function toggleUnit() {
     state.unit = state.unit === 'metric' ? 'imperial' : 'metric';
     localStorage.setItem('unit', state.unit);
+
     dom.unitToggle.textContent = state.unit === 'metric' ? '°C' : '°F';
+
     if (state.currentData) {
-        displayWeather(state.currentData);
+        showLoading();
+        try {
+            const lat = state.currentData.coord.lat;
+            const lon = state.currentData.coord.lon;
+            const data = await fetchWeatherByCoords(lat, lon);
+
+            displayWeather(data);
+        } catch (err) {
+            showError("Failed to convert units. Please try again.");
+        }
     }
 }
 

@@ -38,11 +38,9 @@
     --glass-bg: rgba(15, 23, 42, 0.5);
     --glass-border: rgba(255, 255, 255, 0.15);
     --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-    --card-bg: linear-gradient(
-        135deg,
-        rgba(30, 41, 59, 0.7),
-        rgba(15, 23, 42, 0.4)
-    );
+    --card-bg: linear-gradient(135deg,
+            rgba(30, 41, 59, 0.7),
+            rgba(15, 23, 42, 0.4));
 
     --btn-primary-bg: #6366f1;
     --btn-primary-hover: #818cf8;
@@ -222,7 +220,8 @@ body::before {
 }
 
 .search-input {
-    flex: 1;
+    flex: 1 1 0%;
+    min-width: 0;
     border: none;
     background: transparent;
     padding: 12px 4px;
@@ -245,6 +244,7 @@ body::before {
     font-size: 0.95rem;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
 }
 
 .btn-primary {
@@ -268,6 +268,7 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 .btn-geo:hover {
@@ -773,12 +774,18 @@ body.weather-night {
     }
 
     .search-wrapper {
-        padding: 6px 6px 6px 16px;
+        padding: 6px 6px 6px 12px;
+        gap: 6px;
     }
 
     .btn {
         padding: 10px 16px;
         font-size: 0.85rem;
+    }
+
+    .btn-geo {
+        padding: 8px 12px;
+        font-size: 1.1rem;
     }
 
     .city-name {
